@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 02 — Financial Clarity | CEO Table Resource Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pd:#3C3489;--pm:#6B68B8;--p:#9895D3;--pl:#EEEDFE;
+  --g:#D09963;--gl:#FAF3E8;--gd:#A8742D;
+  --w:#FFFFFF;--off:#F8F7FF;--ch:#2D2B3D;--gr:#6B6B8A;--lgt:#E8E7F5;
+  --grn:#0F6E56;--grnl:#E1F5EE;--red:#B03030;--redl:#FFF0F0;
+  --amb:#C07820;--ambl:#FFF5E0;
+  --fd:'Playfair Display',serif;--fb:'DM Sans',sans-serif;
+  --r:12px;--rs:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fb);background:var(--off);color:var(--ch);line-height:1.65;}
+
+.bar{position:sticky;top:0;z-index:200;background:var(--pd);padding:.65rem 2rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px rgba(60,52,137,.4);}
+.bar-brand{font-family:var(--fd);font-style:italic;color:var(--w);font-size:1rem;}
+.bar-brand span{color:var(--g);}
+.bar-r{display:flex;align-items:center;gap:.65rem;}
+.bar-prog{background:rgba(255,255,255,.1);border-radius:20px;padding:.28rem .8rem;font-size:.72rem;color:var(--w);font-weight:500;}
+.bar-prog strong{color:var(--g);}
+.btn-pdf{background:var(--g);color:var(--pd);border:none;border-radius:var(--rs);padding:.38rem .85rem;font-family:var(--fb);font-size:.74rem;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.35rem;}
+.btn-pdf:hover{background:var(--gd);color:var(--w);}
+
+.hero{background:linear-gradient(135deg,var(--pd) 0%,var(--pm) 55%,var(--p) 100%);padding:3rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(208,153,99,.18) 0%,transparent 70%);pointer-events:none;}
+.h-eye{font-size:.67rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--g);margin-bottom:.55rem;}
+.h-title{font-family:var(--fd);font-style:italic;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--w);line-height:1.2;margin-bottom:.55rem;}
+.h-title em{font-style:normal;color:var(--g);}
+.h-sub{font-size:.88rem;color:rgba(255,255,255,.7);max-width:520px;margin:0 auto 1.75rem;line-height:1.7;}
+.op-wrap{max-width:420px;margin:0 auto;}
+.op-row{display:flex;justify-content:space-between;font-size:.72rem;color:rgba(255,255,255,.6);margin-bottom:.4rem;}
+.op-row strong{color:var(--g);}
+.op-track{height:5px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;}
+.op-fill{height:100%;background:linear-gradient(90deg,var(--g),#F0C080);border-radius:10px;transition:width .5s;width:0%;}
+
+.nav-tabs{background:var(--w);border-bottom:2px solid var(--lgt);display:flex;overflow-x:auto;padding:0 1.5rem;position:sticky;top:52px;z-index:100;box-shadow:0 2px 8px rgba(60,52,137,.06);}
+.nav-tabs::-webkit-scrollbar{height:3px;}
+.nav-tabs::-webkit-scrollbar-thumb{background:var(--pl);}
+.nav-tab{flex-shrink:0;padding:.85rem 1.1rem;font-size:.78rem;font-weight:500;color:var(--gr);border-bottom:2.5px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:.4rem;}
+.nav-tab:hover{color:var(--pd);}
+.nav-tab.active{color:var(--pd);border-bottom-color:var(--pd);font-weight:600;}
+.nt-num{width:18px;height:18px;border-radius:50%;background:var(--pl);color:var(--pd);font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+.panel{display:none;}
+.panel.active{display:block;}
+
+.res-card{background:var(--w);border-radius:var(--r);border:1px solid var(--lgt);box-shadow:0 2px 12px rgba(60,52,137,.06);margin-bottom:2rem;overflow:hidden;}
+.rc-hdr{background:var(--pl);padding:1.1rem 1.5rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--lgt);}
+.rc-eye{font-size:.62rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--p);margin-bottom:3px;}
+.rc-title{font-family:var(--fd);font-size:1.2rem;font-weight:600;color:var(--pd);}
+.rc-desc{font-size:.82rem;color:var(--gr);margin-top:4px;line-height:1.5;}
+.rc-tag{flex-shrink:0;font-size:.62rem;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--grnl);color:var(--grn);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;margin-top:2px;}
+
+.lav{background:var(--pl);padding:.5rem 1.5rem;font-size:.64rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pd);border-top:1px solid var(--lgt);}
+.rc-body{padding:1.5rem;}
+
+.callout{border:1.5px solid var(--g);border-radius:var(--rs);background:var(--gl);padding:.85rem 1.1rem;margin-bottom:1.1rem;}
+.cl-lbl{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gd);margin-bottom:3px;}
+.callout p{font-size:.83rem;color:var(--gd);line-height:1.6;}
+.quote{background:var(--pd);border-radius:var(--rs);padding:1rem 1.25rem;margin-bottom:1.1rem;}
+.quote p{font-family:var(--fd);font-style:italic;color:var(--w);font-size:.9rem;line-height:1.6;}
+.q-attr{margin-top:.38rem;font-size:.63rem;color:var(--g);font-weight:600;}
+
+.fg{margin-bottom:1rem;}
+.fl{font-size:.66rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--p);display:block;margin-bottom:.35rem;}
+.fi,.ta{width:100%;border:1.5px solid var(--lgt);border-radius:var(--rs);padding:.5rem .8rem;font-family:var(--fb);font-size:.85rem;color:var(--ch);background:var(--off);outline:none;transition:all .2s;}
+.fi:focus,.ta:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(152,149,211,.14);background:var(--w);}
+.fi::placeholder,.ta::placeholder{color:#C0BEE0;}
+.ta{resize:vertical;min-height:58px;}
+.fi-calc{border-color:var(--g);background:var(--gl);font-weight:600;color:var(--gd);}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;}
+
+/* BUDGET TABLE */
+.budget-table{width:100%;border-collapse:collapse;margin-bottom:1rem;}
+.budget-table th{background:var(--pd);padding:.5rem .75rem;font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--w);text-align:left;border-bottom:2px solid var(--g);}
+.budget-table th.right{text-align:right;}
+.budget-table td{padding:.5rem .75rem;border-bottom:1px solid var(--lgt);font-size:.84rem;vertical-align:middle;}
+.budget-table tr:nth-child(even) td{background:rgba(152,149,211,.04);}
+.budget-table tr.cat-hdr td{background:var(--pl);font-weight:600;color:var(--pd);font-size:.78rem;letter-spacing:.05em;}
+.budget-table tr.total-row td{background:var(--pd);color:var(--w);font-weight:700;border-top:2px solid var(--g);}
+.budget-table tr.total-row td:last-child{color:var(--g);}
+.fi-num{width:100%;border:1.5px solid var(--lgt);border-radius:5px;padding:.35rem .5rem;font-family:var(--fb);font-size:.84rem;color:var(--ch);background:var(--off);outline:none;text-align:right;}
+.fi-num:focus{border-color:var(--p);background:var(--w);}
+.fi-num::placeholder{color:#C0BEE0;}
+
+/* REVENUE STREAMS */
+.rev-stream{display:flex;align-items:center;gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--lgt);}
+.rev-stream:last-child{border-bottom:none;}
+.rs-label{flex:1;font-size:.84rem;font-weight:500;}
+.rs-pct-bar{height:8px;border-radius:10px;background:var(--p);transition:width .4s;min-width:4px;}
+.rs-pct-wrap{width:100px;background:var(--lgt);border-radius:10px;overflow:hidden;}
+
+/* FUNDING TRACKER */
+.funding-row{background:var(--off);border-radius:var(--rs);padding:.85rem 1rem;margin-bottom:.65rem;border:1px solid var(--lgt);}
+.fr-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.55rem;}
+.fr-name{font-weight:600;font-size:.9rem;color:var(--ch);}
+.fr-badge{font-size:.65rem;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap;}
+.fb-active{background:var(--grnl);color:var(--grn);}
+.fb-pending{background:var(--ambl);color:var(--amb);}
+.fb-notapp{background:var(--redl);color:var(--red);}
+.fr-body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;}
+
+/* RESULT BOX */
+.result-box{background:var(--pd);border-radius:var(--rs);padding:1rem 1.25rem;text-align:center;margin:1rem 0;}
+.rb-label{font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.3rem;}
+.rb-val{font-family:var(--fd);font-size:2rem;font-weight:700;color:var(--g);line-height:1;}
+.rb-sub{font-size:.75rem;color:rgba(255,255,255,.55);margin-top:.25rem;}
+
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--grn);color:var(--w);font-size:.78rem;font-weight:600;padding:.55rem 1.1rem;border-radius:20px;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;z-index:999;}
+.toast.show{opacity:1;transform:translateY(0);}
+footer{background:var(--pd);text-align:center;padding:1.1rem;font-size:.7rem;color:rgba(255,255,255,.4);letter-spacing:.05em;}
+footer a{color:var(--g);text-decoration:none;}
+
+@media print{.bar,.nav-tabs,.btn-pdf,.toast{display:none!important;}.panel{display:block!important;}.hero{background:var(--pd)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+@media(max-width:580px){.two,.three,.fr-body{grid-template-columns:1fr;}.wrap{padding:1.25rem 1rem 3rem;}.bar{padding:.6rem 1rem;}.btn-pdf span{display:none;}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-brand">Consulting with <span>AJR</span></div>
+  <div class="bar-r">
+    <div class="bar-prog">Progress: <strong id="hdr-pct">0%</strong></div>
+    <button class="btn-pdf" onclick="window.print()">⬇ <span>Save PDF</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="h-eye">CEO Table · Resource Library · Section 02</div>
+  <h1 class="h-title">Financial <em>Clarity</em></h1>
+  <p class="h-sub">Budget templates, revenue tracking, and funding strategy. You cannot manage what you cannot see. These tools put your financial picture in front of you every week.</p>
+  <div class="op-wrap">
+    <div class="op-row"><span>Section completion</span><strong id="op-count">0 of 4 resources</strong></div>
+    <div class="op-track"><div class="op-fill" id="op-fill"></div></div>
+  </div>
+</section>
+
+<nav class="nav-tabs">
+  <div class="nav-tab active" onclick="show(0)" id="tab-0"><span class="nt-num">1</span>Monthly Budget Template</div>
+  <div class="nav-tab" onclick="show(1)" id="tab-1"><span class="nt-num">2</span>Revenue Tracker</div>
+  <div class="nav-tab" onclick="show(2)" id="tab-2"><span class="nt-num">3</span>Funding Sources Guide</div>
+  <div class="nav-tab" onclick="show(3)" id="tab-3"><span class="nt-num">4</span>Financial Health Check</div>
+</nav>
+
+<main class="wrap">
+
+<!-- ════════════════════════════════════ -->
+<!-- RESOURCE 1: MONTHLY BUDGET TEMPLATE -->
+<!-- ════════════════════════════════════ -->
+<div class="panel active" id="p0">
+<div class="res-card">
+  <div class="rc-hdr">
+    <div>
+      <div class="rc-eye">Resource 2.1 · Financial Clarity</div>
+      <div class="rc-title">Monthly Budget Template</div>
+      <div class="rc-desc">Your actual income vs. your actual expenses, organized by category. Know your numbers before the month ends — not after.</div>
+    </div>
+    <div class="rc-tag">Monthly</div>
+  </div>
+
+  <div class="rc-body">
+    <div class="quote">
+      <p>"A budget is not a restriction. It is a decision. When you build your budget, you are deciding in advance where your money goes — instead of wondering where it went."</p>
+      <div class="q-attr">— Aliya Johnson-Roberts, AJR Consulting</div>
+    </div>
+
+    <div class="two" style="margin-bottom:1.25rem;">
+      <div class="fg" style="margin:0;">
+        <label class="fl">Program name</label>
+        <input class="fi" type="text" placeholder="Your center name" data-key="bud-name">
+      </div>
+      <div class="fg" style="margin:0;">
+        <label class="fl">Budget month / year</label>
+        <input class="fi" type="text" placeholder="e.g. July 2026" data-key="bud-month">
+      </div>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">INCOME — Enter all revenue sources</div>
+
+    <table class="budget-table">
+      <thead>
+        <tr><th>Revenue Source</th><th class="right">Projected ($)</th><th class="right">Actual ($)</th><th class="right">Difference ($)</th></tr>
+      </thead>
+      <tbody>
+        <tr class="cat-hdr"><td colspan="4">Private Pay + Family Fees</td></tr>
+        <tr>
+          <td>Private Pay Tuition</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r1p" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r1a" oninput="calcBudget()"></td>
+          <td><div id="r1d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr>
+          <td>Registration / Enrollment Fees</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r2p" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r2a" oninput="calcBudget()"></td>
+          <td><div id="r2d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr class="cat-hdr"><td colspan="4">Government / Subsidy Funding</td></tr>
+        <tr>
+          <td>Child Care Subsidy / Voucher Payments</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r3p" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r3a" oninput="calcBudget()"></td>
+          <td><div id="r3d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr>
+          <td>Head Start / Early Head Start</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r4p" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r4a" oninput="calcBudget()"></td>
+          <td><div id="r4d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr>
+          <td>Pre-K / State Pre-K Program</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r5p" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r5a" oninput="calcBudget()"></td>
+          <td><div id="r5d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr class="cat-hdr"><td colspan="4">Food + Other Funding</td></tr>
+        <tr>
+          <td>CACFP Food Reimbursement</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r6p" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r6a" oninput="calcBudget()"></td>
+          <td><div id="r6d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr>
+          <td>Quality / STARS Add-On Funding</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r7p" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r7a" oninput="calcBudget()"></td>
+          <td><div id="r7d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr>
+          <td>Grants / Other Income</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r8p" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="r8a" oninput="calcBudget()"></td>
+          <td><div id="r8d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr class="total-row">
+          <td>TOTAL INCOME</td>
+          <td style="text-align:right;" id="tp">$0</td>
+          <td style="text-align:right;" id="ta">$0</td>
+          <td style="text-align:right;" id="td">$0</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">EXPENSES — Enter all spending categories</div>
+
+    <table class="budget-table">
+      <thead>
+        <tr><th>Expense Category</th><th class="right">Budgeted ($)</th><th class="right">Actual ($)</th><th class="right">Difference ($)</th></tr>
+      </thead>
+      <tbody>
+        <tr class="cat-hdr"><td colspan="4">Personnel (largest cost category)</td></tr>
+        <tr>
+          <td>Salaries + Wages (all staff)</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e1b" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e1a" oninput="calcBudget()"></td>
+          <td><div id="e1d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr>
+          <td>Payroll Taxes + Benefits</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e2b" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e2a" oninput="calcBudget()"></td>
+          <td><div id="e2d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr>
+          <td>Staff Training + Professional Development</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e3b" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e3a" oninput="calcBudget()"></td>
+          <td><div id="e3d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr class="cat-hdr"><td colspan="4">Facility + Occupancy</td></tr>
+        <tr>
+          <td>Rent / Mortgage</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e4b" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e4a" oninput="calcBudget()"></td>
+          <td><div id="e4d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr>
+          <td>Utilities (electric, gas, water)</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e5b" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e5a" oninput="calcBudget()"></td>
+          <td><div id="e5d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr>
+          <td>Maintenance + Repairs</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e6b" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e6a" oninput="calcBudget()"></td>
+          <td><div id="e6d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr class="cat-hdr"><td colspan="4">Program + Operations</td></tr>
+        <tr>
+          <td>Classroom Supplies + Materials</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e7b" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e7a" oninput="calcBudget()"></td>
+          <td><div id="e7d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr>
+          <td>Food + Kitchen Supplies</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e8b" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e8a" oninput="calcBudget()"></td>
+          <td><div id="e8d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr>
+          <td>Insurance (liability, property, workers comp)</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e9b" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e9a" oninput="calcBudget()"></td>
+          <td><div id="e9d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr>
+          <td>Software + Technology</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e10b" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e10a" oninput="calcBudget()"></td>
+          <td><div id="e10d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr>
+          <td>Marketing + Enrollment</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e11b" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e11a" oninput="calcBudget()"></td>
+          <td><div id="e11d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr>
+          <td>Other / Miscellaneous</td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e12b" oninput="calcBudget()"></td>
+          <td><input class="fi-num" type="number" placeholder="0" id="e12a" oninput="calcBudget()"></td>
+          <td><div id="e12d" style="text-align:right;font-weight:600;font-size:.84rem;">—</div></td>
+        </tr>
+        <tr class="total-row">
+          <td>TOTAL EXPENSES</td>
+          <td style="text-align:right;" id="teb">$0</td>
+          <td style="text-align:right;" id="tea">$0</td>
+          <td style="text-align:right;" id="ted">$0</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="two" style="gap:.85rem;margin-bottom:1.25rem;">
+      <div class="result-box">
+        <div class="rb-label">Projected Net (Income − Expenses)</div>
+        <div class="rb-val" id="net-proj">$0</div>
+        <div class="rb-sub">Before month begins</div>
+      </div>
+      <div class="result-box">
+        <div class="rb-label">Actual Net (Actual Income − Actual Expenses)</div>
+        <div class="rb-val" id="net-act">$0</div>
+        <div class="rb-sub">End of month reality</div>
+      </div>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Month-End Reflection</div>
+
+    <div class="fg">
+      <label class="fl">Biggest budget surprise this month (over or under)</label>
+      <textarea class="ta" placeholder="What category came in very different from what you projected? What caused it?" data-key="bud-surprise"></textarea>
+    </div>
+    <div class="fg">
+      <label class="fl">One budget adjustment I'm making next month based on this</label>
+      <textarea class="ta" placeholder="Be specific — not 'spend less.' Try 'I am capping classroom supplies at $400 and getting two vendor quotes before purchasing.'" data-key="bud-adj"></textarea>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════════════════════════════ -->
+<!-- RESOURCE 2: REVENUE TRACKER -->
+<!-- ════════════════════════════════════ -->
+<div class="panel" id="p1">
+<div class="res-card">
+  <div class="rc-hdr">
+    <div>
+      <div class="rc-eye">Resource 2.2 · Financial Clarity</div>
+      <div class="rc-title">Revenue Tracking Workbook</div>
+      <div class="rc-desc">Know exactly where your money comes from, how much each source represents, and where the gaps are. Revenue diversification is your financial safety net.</div>
+    </div>
+    <div class="rc-tag">Weekly</div>
+  </div>
+
+  <div class="rc-body">
+    <div class="quote">
+      <p>"A childcare program with only one revenue source is one policy change away from a crisis. Know your streams, know your percentages, and build toward a funding mix that holds."</p>
+      <div class="q-attr">— Aliya Johnson-Roberts, AJR Consulting</div>
+    </div>
+
+    <div class="callout">
+      <div class="cl-lbl">Why revenue mix matters</div>
+      <p>If 80% of your revenue comes from one source — a subsidy contract, a Pre-K grant, or private pay tuition — you have concentration risk. Diversifying your funding streams protects your program when rates change, contracts end, or enrollment shifts seasonally.</p>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Step 1 — Map Your Current Revenue Sources</div>
+
+    <div class="three" style="margin-bottom:1.25rem;">
+      <div class="fg" style="margin:0;">
+        <label class="fl">Program name</label>
+        <input class="fi" type="text" placeholder="Your center" data-key="rt-name">
+      </div>
+      <div class="fg" style="margin:0;">
+        <label class="fl">Tracking period</label>
+        <input class="fi" type="text" placeholder="e.g. July 2026" data-key="rt-period">
+      </div>
+      <div class="fg" style="margin:0;">
+        <label class="fl">Total children enrolled</label>
+        <input class="fi" type="number" placeholder="e.g. 48" id="rt-enrolled" oninput="calcRevMix()">
+      </div>
+    </div>
+
+    <!-- Revenue source rows -->
+    <div style="background:var(--pl);border-radius:var(--rs);padding:1rem;margin-bottom:.65rem;">
+      <div style="font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pd);margin-bottom:.65rem;">Enter your monthly revenue by source</div>
+      <div style="display:flex;flex-direction:column;gap:.65rem;" id="rev-rows">
+
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:.65rem;align-items:center;">
+          <div style="font-size:.84rem;font-weight:500;color:var(--ch);">Private Pay Tuition</div>
+          <input class="fi-num" type="number" placeholder="$ amount" id="rs1" oninput="calcRevMix()" style="background:var(--w);">
+          <div style="font-size:.84rem;font-weight:700;color:var(--pd);" id="rs1-pct">—</div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:.65rem;align-items:center;">
+          <div style="font-size:.84rem;font-weight:500;color:var(--ch);">Child Care Subsidy / Vouchers</div>
+          <input class="fi-num" type="number" placeholder="$ amount" id="rs2" oninput="calcRevMix()" style="background:var(--w);">
+          <div style="font-size:.84rem;font-weight:700;color:var(--pd);" id="rs2-pct">—</div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:.65rem;align-items:center;">
+          <div style="font-size:.84rem;font-weight:500;color:var(--ch);">Head Start / Early Head Start</div>
+          <input class="fi-num" type="number" placeholder="$ amount" id="rs3" oninput="calcRevMix()" style="background:var(--w);">
+          <div style="font-size:.84rem;font-weight:700;color:var(--pd);" id="rs3-pct">—</div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:.65rem;align-items:center;">
+          <div style="font-size:.84rem;font-weight:500;color:var(--ch);">State Pre-K / City Pre-K Program</div>
+          <input class="fi-num" type="number" placeholder="$ amount" id="rs4" oninput="calcRevMix()" style="background:var(--w);">
+          <div style="font-size:.84rem;font-weight:700;color:var(--pd);" id="rs4-pct">—</div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:.65rem;align-items:center;">
+          <div style="font-size:.84rem;font-weight:500;color:var(--ch);">CACFP Food Reimbursement</div>
+          <input class="fi-num" type="number" placeholder="$ amount" id="rs5" oninput="calcRevMix()" style="background:var(--w);">
+          <div style="font-size:.84rem;font-weight:700;color:var(--pd);" id="rs5-pct">—</div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:.65rem;align-items:center;">
+          <div style="font-size:.84rem;font-weight:500;color:var(--ch);">Quality / STARS Add-On Payments</div>
+          <input class="fi-num" type="number" placeholder="$ amount" id="rs6" oninput="calcRevMix()" style="background:var(--w);">
+          <div style="font-size:.84rem;font-weight:700;color:var(--pd);" id="rs6-pct">—</div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:.65rem;align-items:center;">
+          <div style="font-size:.84rem;font-weight:500;color:var(--ch);">Grants / Foundation Funding</div>
+          <input class="fi-num" type="number" placeholder="$ amount" id="rs7" oninput="calcRevMix()" style="background:var(--w);">
+          <div style="font-size:.84rem;font-weight:700;color:var(--pd);" id="rs7-pct">—</div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:.65rem;align-items:center;">
+          <div><input class="fi-num" type="text" placeholder="Other source..." id="rs8-name" style="background:var(--w);text-align:left;"></div>
+          <input class="fi-num" type="number" placeholder="$ amount" id="rs8" oninput="calcRevMix()" style="background:var(--w);">
+          <div style="font-size:.84rem;font-weight:700;color:var(--pd);" id="rs8-pct">—</div>
+        </div>
+
+        <div style="border-top:2px solid var(--g);padding-top:.65rem;display:grid;grid-template-columns:2fr 1fr 1fr;gap:.65rem;align-items:center;">
+          <div style="font-size:.88rem;font-weight:700;color:var(--pd);">TOTAL MONTHLY REVENUE</div>
+          <div style="font-size:1.1rem;font-weight:700;color:var(--gd);text-align:right;" id="rs-total">$0</div>
+          <div style="font-size:.84rem;font-weight:700;color:var(--pd);">100%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Step 2 — Analyze Your Revenue Mix</div>
+
+    <div class="fg">
+      <label class="fl">Average monthly revenue per child (auto-calculated)</label>
+      <input class="fi fi-calc" type="text" id="rt-avgrev" placeholder="Enter enrolled children + revenue above" readonly>
+    </div>
+
+    <div class="callout">
+      <div class="cl-lbl">Revenue diversification benchmark</div>
+      <p>Ideally, no single funding source represents more than 50% of your total revenue. If one source exceeds 60%, build a plan to reduce that concentration over the next 12 months.</p>
+    </div>
+
+    <div class="fg">
+      <label class="fl">My highest-concentration revenue source and its %</label>
+      <input class="fi" type="text" placeholder="e.g. Child Care Subsidy — 68% of my revenue" data-key="rt-conc">
+    </div>
+    <div class="fg">
+      <label class="fl">What happens to my program if this source is reduced, delayed, or eliminated?</label>
+      <textarea class="ta" placeholder="Be honest. How many months could you operate? What would you cut first? This is not panic — it is planning." data-key="rt-risk"></textarea>
+    </div>
+    <div class="fg">
+      <label class="fl">One revenue stream I am not currently accessing that I could pursue in the next 6 months</label>
+      <textarea class="ta" placeholder="e.g. CACFP reimbursement (not currently enrolled), Quality add-on funding through our STARS rating, Pre-K contract through our state's program..." data-key="rt-new"></textarea>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Step 3 — Monthly Revenue Tracking (Actual vs. Prior Month)</div>
+
+    <div class="two">
+      <div class="fg">
+        <label class="fl">Total revenue this month</label>
+        <input class="fi" type="number" placeholder="e.g. 28400" data-key="rt-thismonth">
+      </div>
+      <div class="fg">
+        <label class="fl">Total revenue last month</label>
+        <input class="fi" type="number" placeholder="e.g. 27100" data-key="rt-lastmonth">
+      </div>
+    </div>
+    <div class="fg">
+      <label class="fl">What drove the difference (up or down)?</label>
+      <textarea class="ta" placeholder="e.g. Two new enrollments mid-month added $1,300. One family unenrolled. Subsidy payment arrived late — will post next month." data-key="rt-diff"></textarea>
+    </div>
+    <div class="fg">
+      <label class="fl">Any outstanding payments not yet received?</label>
+      <textarea class="ta" placeholder="Which families or funding sources still owe you money this month? Dollar amount and expected date." data-key="rt-outstanding"></textarea>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════════════════════════════ -->
+<!-- RESOURCE 3: FUNDING SOURCES GUIDE -->
+<!-- ════════════════════════════════════ -->
+<div class="panel" id="p2">
+<div class="res-card">
+  <div class="rc-hdr">
+    <div>
+      <div class="rc-eye">Resource 2.3 · Financial Clarity</div>
+      <div class="rc-title">Childcare Funding Sources Guide</div>
+      <div class="rc-desc">Every major funding stream available to childcare programs — what it is, who qualifies, and how to pursue it. Customize for your state.</div>
+    </div>
+    <div class="rc-tag">Strategy</div>
+  </div>
+
+  <div class="rc-body">
+    <div class="quote">
+      <p>"The money is there. Most childcare owners just don't know where to look, how to apply, or how to braid it together. This guide changes that."</p>
+      <div class="q-attr">— Aliya Johnson-Roberts, AJR Consulting</div>
+    </div>
+
+    <div class="fg">
+      <label class="fl">My state</label>
+      <input class="fi" type="text" placeholder="e.g. Pennsylvania" data-key="fs-state">
+    </div>
+    <div class="fg">
+      <label class="fl">My state's childcare subsidy program name</label>
+      <input class="fi" type="text" placeholder="e.g. CCIS (Child Care Information Services) in PA, CCS in MD..." data-key="fs-subsidy-name">
+    </div>
+    <div class="fg">
+      <label class="fl">My state's quality rating system name and my current level</label>
+      <input class="fi" type="text" placeholder="e.g. Keystone STARS (PA) — currently STAR 3, working toward STAR 4. OR: EXCELS (MD) — Level 4." data-key="fs-qris">
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Federal Funding Sources</div>
+
+    <div class="funding-row">
+      <div class="fr-top">
+        <div class="fr-name">CCDBG — Child Care Development Block Grant (Subsidy)</div>
+        <div class="fr-badge fb-active">Federal — All States</div>
+      </div>
+      <div style="font-size:.82rem;color:var(--ch);line-height:1.6;margin-bottom:.65rem;">The primary federal funding source for child care subsidies. Distributed to states, who administer it through their own subsidy programs (CCIS in PA, CCS in MD, etc.). Families qualify based on income and work/training activity. Providers are reimbursed per child at the state's established rate.</div>
+      <div class="fr-body">
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">Currently enrolled?</label>
+          <select class="fi" style="padding:.35rem .55rem;font-size:.8rem;" data-key="fs-ccdbg-status">
+            <option value="">Select</option>
+            <option>Yes — active</option>
+            <option>Yes — pending</option>
+            <option>No — pursuing</option>
+            <option>No — not eligible</option>
+          </select>
+        </div>
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">Monthly amount received $</label>
+          <input class="fi-num" type="number" placeholder="0" data-key="fs-ccdbg-amt" style="width:100%;">
+        </div>
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">Children on subsidy</label>
+          <input class="fi-num" type="number" placeholder="0" data-key="fs-ccdbg-kids" style="width:100%;">
+        </div>
+      </div>
+    </div>
+
+    <div class="funding-row">
+      <div class="fr-top">
+        <div class="fr-name">CACFP — Child and Adult Care Food Program</div>
+        <div class="fr-badge fb-active">USDA Federal</div>
+      </div>
+      <div style="font-size:.82rem;color:var(--ch);line-height:1.6;margin-bottom:.65rem;">Reimburses licensed childcare programs for nutritious meals and snacks served to enrolled children. Reimbursement rates vary by meal type and income tier of enrolled families. Requires a sponsoring organization or independent participation. This is often one of the most underutilized funding streams — many providers leave thousands of dollars unclaimed annually.</div>
+      <div class="fr-body">
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">Currently participating?</label>
+          <select class="fi" style="padding:.35rem .55rem;font-size:.8rem;" data-key="fs-cacfp-status">
+            <option value="">Select</option>
+            <option>Yes — active</option>
+            <option>No — enrolling now</option>
+            <option>No — never enrolled</option>
+            <option>No — researching</option>
+          </select>
+        </div>
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">Monthly reimbursement $</label>
+          <input class="fi-num" type="number" placeholder="0" data-key="fs-cacfp-amt" style="width:100%;">
+        </div>
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">Sponsor organization (if applicable)</label>
+          <input class="fi" type="text" placeholder="Name" data-key="fs-cacfp-sponsor" style="font-size:.8rem;padding:.35rem .55rem;">
+        </div>
+      </div>
+    </div>
+
+    <div class="funding-row">
+      <div class="fr-top">
+        <div class="fr-name">Head Start / Early Head Start</div>
+        <div class="fr-badge fb-active">Federal — HHS</div>
+      </div>
+      <div style="font-size:.82rem;color:var(--ch);line-height:1.6;margin-bottom:.65rem;">Federally funded comprehensive early childhood program serving income-eligible children ages birth to 5. Can be operated directly by a grantee or through a partnership/delegate agency model. Significant funding per slot but comes with extensive federal performance standards and reporting requirements. Not right for every program — but worth understanding.</div>
+      <div class="fr-body">
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">Status</label>
+          <select class="fi" style="padding:.35rem .55rem;font-size:.8rem;" data-key="fs-hs-status">
+            <option value="">Select</option>
+            <option>Direct grantee</option>
+            <option>Delegate agency</option>
+            <option>Partnership</option>
+            <option>Not participating</option>
+            <option>Researching</option>
+          </select>
+        </div>
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">Slots funded</label>
+          <input class="fi-num" type="number" placeholder="0" data-key="fs-hs-slots" style="width:100%;">
+        </div>
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">Grantee / Partner organization</label>
+          <input class="fi" type="text" placeholder="Name" data-key="fs-hs-partner" style="font-size:.8rem;padding:.35rem .55rem;">
+        </div>
+      </div>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">State-Level Funding (Customize for Your State)</div>
+
+    <div class="funding-row">
+      <div class="fr-top">
+        <div class="fr-name">State Pre-K Program</div>
+        <div class="fr-badge fb-pending">State-Specific</div>
+      </div>
+      <div style="font-size:.82rem;color:var(--ch);line-height:1.6;margin-bottom:.65rem;">Most states fund a Pre-K program for 3- and 4-year-olds. May be administered through public schools, Head Start grantees, or community-based providers. Funding per slot, classroom quality requirements, and eligibility criteria vary by state. In PA: Pre-K Counts and Philly Pre-K. In MD: Maryland State Pre-K. Check your state's program name and contact your local intermediary.</div>
+      <div class="fr-body">
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">My state's Pre-K program name</label>
+          <input class="fi" type="text" placeholder="e.g. Pre-K Counts" data-key="fs-prek-name" style="font-size:.8rem;padding:.35rem .55rem;">
+        </div>
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">Status</label>
+          <select class="fi" style="padding:.35rem .55rem;font-size:.8rem;" data-key="fs-prek-status">
+            <option value="">Select</option>
+            <option>Currently funded</option>
+            <option>Applied / Pending</option>
+            <option>Not eligible yet</option>
+            <option>Planning to apply</option>
+          </select>
+        </div>
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">Slots / Monthly amount $</label>
+          <input class="fi-num" type="number" placeholder="0" data-key="fs-prek-amt" style="width:100%;">
+        </div>
+      </div>
+    </div>
+
+    <div class="funding-row">
+      <div class="fr-top">
+        <div class="fr-name">Quality Rating + Improvement System (QRIS) Add-On Payments</div>
+        <div class="fr-badge fb-pending">State-Specific</div>
+      </div>
+      <div style="font-size:.82rem;color:var(--ch);line-height:1.6;margin-bottom:.65rem;">Many states provide additional funding to higher-rated programs on their quality rating scale (Keystone STARS in PA, EXCELS in MD, etc.). These add-on payments go on top of subsidy rates — often $0.50 to $2.00+ per child per day for children receiving subsidized care. Achieving a higher STARS/quality rating directly increases revenue per subsidy slot.</div>
+      <div class="fr-body">
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">My current quality rating</label>
+          <input class="fi" type="text" placeholder="e.g. STAR 3" data-key="fs-qris-level" style="font-size:.8rem;padding:.35rem .55rem;">
+        </div>
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">Monthly add-on amount $</label>
+          <input class="fi-num" type="number" placeholder="0" data-key="fs-qris-amt" style="width:100%;">
+        </div>
+        <div class="fg" style="margin:0;">
+          <label class="fl" style="color:var(--gr);">Revenue increase if I moved up one level $</label>
+          <input class="fi-num" type="number" placeholder="Estimate" data-key="fs-qris-upside" style="width:100%;">
+        </div>
+      </div>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">My Funding Opportunity List</div>
+
+    <div class="fg">
+      <label class="fl">Funding sources I qualify for but am NOT currently accessing</label>
+      <textarea class="ta" placeholder="List every source you know about but haven't pursued yet. Be specific — name the program, not just the category." data-key="fs-unused"></textarea>
+    </div>
+    <div class="fg">
+      <label class="fl">The funding source I will research and pursue in the next 30 days</label>
+      <input class="fi" type="text" placeholder="Specific program name and your first action step" data-key="fs-next30">
+    </div>
+    <div class="fg">
+      <label class="fl">Who in my state can help me access more funding? (ELRC, CCR&R, QRIS coordinator, state agency)</label>
+      <textarea class="ta" placeholder="Name the organization and contact person if you have one. If not, write: 'I will find this by [date].'" data-key="fs-contact"></textarea>
+    </div>
+    <div class="fg">
+      <label class="fl">My estimated annual revenue increase if I accessed all unused sources</label>
+      <input class="fi" type="text" placeholder="e.g. CACFP alone = ~$18,000/year. STARS add-on at STAR 4 = ~$9,600/year additional." data-key="fs-potential">
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════════════════════════════ -->
+<!-- RESOURCE 4: FINANCIAL HEALTH CHECK -->
+<!-- ════════════════════════════════════ -->
+<div class="panel" id="p3">
+<div class="res-card">
+  <div class="rc-hdr">
+    <div>
+      <div class="rc-eye">Resource 2.4 · Financial Clarity</div>
+      <div class="rc-title">Monthly Financial Health Check</div>
+      <div class="rc-desc">Ten questions. Once a month. Your financial pulse — quickly assessed and honestly answered.</div>
+    </div>
+    <div class="rc-tag">Monthly</div>
+  </div>
+
+  <div class="rc-body">
+    <div class="quote">
+      <p>"You don't need a CPA to know if your business is financially healthy. You need ten honest answers, once a month, and the discipline to act on what you find."</p>
+      <div class="q-attr">— Aliya Johnson-Roberts, AJR Consulting</div>
+    </div>
+
+    <div class="two" style="margin-bottom:1.25rem;">
+      <div class="fg" style="margin:0;">
+        <label class="fl">Program name</label>
+        <input class="fi" type="text" placeholder="Your center name" data-key="fh-name">
+      </div>
+      <div class="fg" style="margin:0;">
+        <label class="fl">Health check month</label>
+        <input class="fi" type="text" placeholder="e.g. July 2026" data-key="fh-month">
+      </div>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Ten Questions — Answer Honestly. Rate Each.</div>
+
+    <div style="display:flex;flex-direction:column;gap:.85rem;margin-bottom:1.5rem;">
+
+      <div style="background:var(--off);border-radius:var(--rs);padding:1rem;border:1px solid var(--lgt);">
+        <div style="font-size:.88rem;font-weight:600;color:var(--ch);margin-bottom:.5rem;">1. Did I collect 90% or more of my billed revenue this month?</div>
+        <div style="display:flex;gap:.65rem;margin-bottom:.5rem;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh1" value="yes" data-key="fh1" onchange="save()"> Yes — 90%+ collected</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh1" value="almost" data-key="fh1" onchange="save()"> Close — 80–89%</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh1" value="no" data-key="fh1" onchange="save()"> No — below 80%</label>
+        </div>
+        <input class="fi" type="text" placeholder="My collection rate this month was ___%" data-key="fh1-note" style="font-size:.8rem;">
+      </div>
+
+      <div style="background:var(--off);border-radius:var(--rs);padding:1rem;border:1px solid var(--lgt);">
+        <div style="font-size:.88rem;font-weight:600;color:var(--ch);margin-bottom:.5rem;">2. Is my occupancy rate at 85% or above?</div>
+        <div style="display:flex;gap:.65rem;margin-bottom:.5rem;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh2" value="yes" data-key="fh2" onchange="save()"> Yes — 85%+</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh2" value="almost" data-key="fh2" onchange="save()"> Close — 70–84%</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh2" value="no" data-key="fh2" onchange="save()"> No — below 70%</label>
+        </div>
+        <input class="fi" type="text" placeholder="Current occupancy: ___%" data-key="fh2-note" style="font-size:.8rem;">
+      </div>
+
+      <div style="background:var(--off);border-radius:var(--rs);padding:1rem;border:1px solid var(--lgt);">
+        <div style="font-size:.88rem;font-weight:600;color:var(--ch);margin-bottom:.5rem;">3. Did I cover all of my expenses without dipping into savings or credit?</div>
+        <div style="display:flex;gap:.65rem;margin-bottom:.5rem;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh3" value="yes" data-key="fh3" onchange="save()"> Yes</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh3" value="almost" data-key="fh3" onchange="save()"> Partially (used some savings / credit)</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh3" value="no" data-key="fh3" onchange="save()"> No — relied on savings / credit to cover expenses</label>
+        </div>
+        <textarea class="ta" style="min-height:42px;font-size:.8rem;" placeholder="Notes on any expense gaps this month..." data-key="fh3-note"></textarea>
+      </div>
+
+      <div style="background:var(--off);border-radius:var(--rs);padding:1rem;border:1px solid var(--lgt);">
+        <div style="font-size:.88rem;font-weight:600;color:var(--ch);margin-bottom:.5rem;">4. Do I have at least 30 days of operating expenses in reserve?</div>
+        <div style="display:flex;gap:.65rem;margin-bottom:.5rem;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh4" value="yes" data-key="fh4" onchange="save()"> Yes — 30+ days</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh4" value="almost" data-key="fh4" onchange="save()"> Some — 15–29 days</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh4" value="no" data-key="fh4" onchange="save()"> No — less than 15 days or none</label>
+        </div>
+        <input class="fi" type="text" placeholder="Current reserve ($ or days): ___" data-key="fh4-note" style="font-size:.8rem;">
+      </div>
+
+      <div style="background:var(--off);border-radius:var(--rs);padding:1rem;border:1px solid var(--lgt);">
+        <div style="font-size:.88rem;font-weight:600;color:var(--ch);margin-bottom:.5rem;">5. Did I pay myself something as the owner this month?</div>
+        <div style="display:flex;gap:.65rem;margin-bottom:.5rem;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh5" value="yes" data-key="fh5" onchange="save()"> Yes — consistent owner pay</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh5" value="almost" data-key="fh5" onchange="save()"> Partial — less than usual</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh5" value="no" data-key="fh5" onchange="save()"> No — I skipped owner pay this month</label>
+        </div>
+        <input class="fi" type="text" placeholder="Owner pay amount this month: $___" data-key="fh5-note" style="font-size:.8rem;">
+      </div>
+
+      <div style="background:var(--off);border-radius:var(--rs);padding:1rem;border:1px solid var(--lgt);">
+        <div style="font-size:.88rem;font-weight:600;color:var(--ch);margin-bottom:.5rem;">6. Are there any past-due invoices or overdue family balances over 30 days?</div>
+        <div style="display:flex;gap:.65rem;margin-bottom:.5rem;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh6" value="yes" data-key="fh6" onchange="save()"> None over 30 days</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh6" value="almost" data-key="fh6" onchange="save()"> 1–2 families / invoices overdue</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh6" value="no" data-key="fh6" onchange="save()"> 3+ families / significant balance outstanding</label>
+        </div>
+        <input class="fi" type="text" placeholder="Total outstanding past-due balances: $___" data-key="fh6-note" style="font-size:.8rem;">
+      </div>
+
+      <div style="background:var(--off);border-radius:var(--rs);padding:1rem;border:1px solid var(--lgt);">
+        <div style="font-size:.88rem;font-weight:600;color:var(--ch);margin-bottom:.5rem;">7. Are all staff paid on time and correctly every pay period?</div>
+        <div style="display:flex;gap:.65rem;margin-bottom:.5rem;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh7" value="yes" data-key="fh7" onchange="save()"> Yes — always on time, no errors</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh7" value="almost" data-key="fh7" onchange="save()"> Usually — occasional correction needed</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh7" value="no" data-key="fh7" onchange="save()"> We had a payroll issue this month</label>
+        </div>
+        <input class="fi" type="text" placeholder="Any payroll notes for this month..." data-key="fh7-note" style="font-size:.8rem;">
+      </div>
+
+      <div style="background:var(--off);border-radius:var(--rs);padding:1rem;border:1px solid var(--lgt);">
+        <div style="font-size:.88rem;font-weight:600;color:var(--ch);margin-bottom:.5rem;">8. Am I accessing all the funding I qualify for?</div>
+        <div style="display:flex;gap:.65rem;margin-bottom:.5rem;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh8" value="yes" data-key="fh8" onchange="save()"> Yes — I know my sources and I'm enrolled</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh8" value="almost" data-key="fh8" onchange="save()"> Mostly — one or two I haven't pursued yet</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh8" value="no" data-key="fh8" onchange="save()"> No — there are funding sources I qualify for that I'm not accessing</label>
+        </div>
+        <input class="fi" type="text" placeholder="Funding I'm not yet accessing: ___" data-key="fh8-note" style="font-size:.8rem;">
+      </div>
+
+      <div style="background:var(--off);border-radius:var(--rs);padding:1rem;border:1px solid var(--lgt);">
+        <div style="font-size:.88rem;font-weight:600;color:var(--ch);margin-bottom:.5rem;">9. Do I have a clear picture of next month's revenue before it starts?</div>
+        <div style="display:flex;gap:.65rem;margin-bottom:.5rem;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh9" value="yes" data-key="fh9" onchange="save()"> Yes — I've projected next month</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh9" value="almost" data-key="fh9" onchange="save()"> Roughly — I have an estimate</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh9" value="no" data-key="fh9" onchange="save()"> No — I'm not sure what's coming in next month</label>
+        </div>
+        <input class="fi" type="text" placeholder="Next month's projected revenue: $___" data-key="fh9-note" style="font-size:.8rem;">
+      </div>
+
+      <div style="background:var(--off);border-radius:var(--rs);padding:1rem;border:1px solid var(--lgt);">
+        <div style="font-size:.88rem;font-weight:600;color:var(--ch);margin-bottom:.5rem;">10. Overall — am I moving toward my financial goals or away from them?</div>
+        <div style="display:flex;gap:.65rem;margin-bottom:.5rem;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh10" value="yes" data-key="fh10" onchange="save()"> Toward — things are improving</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh10" value="almost" data-key="fh10" onchange="save()"> Holding — stable but not growing</label>
+          <label style="display:flex;align-items:center;gap:.4rem;font-size:.82rem;cursor:pointer;"><input type="radio" name="fh10" value="no" data-key="fh10" onchange="save()"> Away — I'm slipping and I need to act</label>
+        </div>
+        <textarea class="ta" style="min-height:42px;font-size:.8rem;" placeholder="What is one financial action I will take this month based on these answers?" data-key="fh10-note"></textarea>
+      </div>
+
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Your Monthly Financial Summary</div>
+
+    <div class="fg">
+      <label class="fl">My "Yes" count out of 10 this month</label>
+      <input class="fi" type="text" placeholder="e.g. 6 out of 10" data-key="fh-score">
+    </div>
+    <div class="callout">
+      <div class="cl-lbl">How to read your score</div>
+      <p><strong>8–10 Yes:</strong> Financially healthy. Keep the discipline and push toward your growth number.<br>
+      <strong>5–7 Yes:</strong> Functional but fragile. Pick your two lowest-rated areas and build one system around each this month.<br>
+      <strong>Below 5 Yes:</strong> Financial clarity is your CEO priority right now. Bring this to your next hot seat session — this is what coaching is for.</p>
+    </div>
+    <div class="fg">
+      <label class="fl">My one financial priority this month based on this assessment</label>
+      <textarea class="ta" placeholder="Name it specifically. Not 'improve finances' — try 'Call the three families with overdue balances over $500 by Friday and confirm a payment arrangement.'" data-key="fh-priority"></textarea>
+    </div>
+  </div>
+</div>
+</div>
+
+</main>
+
+<footer>CEO Table Membership · Resource Library · Section 02 · <a href="https://consultingwithajr.com">consultingwithajr.com</a> · © 2026 AJR Consulting</footer>
+<div class="toast" id="toast">✓ Progress saved</div>
+
+<script>
+function show(i){
+  document.querySelectorAll('.panel').forEach((p,n)=>p.classList.toggle('active',n===i));
+  document.querySelectorAll('.nav-tab').forEach((t,n)=>t.classList.toggle('active',n===i));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Budget calculator
+function v(id){ return parseFloat(document.getElementById(id)?.value)||0; }
+function fmt(n){ return '$'+(n<0?'-':'')+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:0}); }
+function color(n){ return n>=0?'var(--grn)':'var(--red)'; }
+function setDiff(id,val){
+  const el=document.getElementById(id);
+  if(el){ el.textContent=fmt(val); el.style.color=color(val); }
+}
+
+function calcBudget(){
+  const rIds=['r1','r2','r3','r4','r5','r6','r7','r8'];
+  const eIds=['e1','e2','e3','e4','e5','e6','e7','e8','e9','e10','e11','e12'];
+  let tp=0,ta=0;
+  rIds.forEach(id=>{ const p=v(id+'p'),a=v(id+'a'); tp+=p; ta+=a; setDiff(id+'d',a-p); });
+  let teb=0,tea=0;
+  eIds.forEach(id=>{ const b=v(id+'b'),a=v(id+'a'); teb+=b; tea+=a; setDiff(id+'d',b-a); });
+  document.getElementById('tp').textContent=fmt(tp);
+  document.getElementById('ta').textContent=fmt(ta);
+  setDiff('td',ta-tp);
+  document.getElementById('teb').textContent=fmt(teb);
+  document.getElementById('tea').textContent=fmt(tea);
+  setDiff('ted',teb-tea);
+  const np=tp-teb, na=ta-tea;
+  const npEl=document.getElementById('net-proj'), naEl=document.getElementById('net-act');
+  if(npEl){ npEl.textContent=fmt(np); npEl.style.color=color(np); }
+  if(naEl){ naEl.textContent=fmt(na); naEl.style.color=color(na); }
+  save();
+}
+
+// Revenue mix calculator
+function calcRevMix(){
+  const ids=['rs1','rs2','rs3','rs4','rs5','rs6','rs7','rs8'];
+  let total=0;
+  ids.forEach(id=>{ total+=v(id); });
+  ids.forEach(id=>{
+    const pct=total>0?Math.round((v(id)/total)*100):0;
+    const el=document.getElementById(id+'-pct');
+    if(el) el.textContent=total>0?(pct+'%'):'—';
+  });
+  const totEl=document.getElementById('rs-total');
+  if(totEl) totEl.textContent=fmt(total);
+  const enrolled=parseFloat(document.getElementById('rt-enrolled')?.value)||0;
+  const avgEl=document.getElementById('rt-avgrev');
+  if(avgEl) avgEl.value=enrolled>0?fmt(Math.round(total/enrolled))+'/child/month':'Enter enrollment above';
+  save();
+}
+
+// Progress
+const MARKERS=['mv-action','rt-outstanding','fs-next30','fh-priority'];
+function updateProgress(){
+  const keys=['bud-adj','rt-outstanding','fs-next30','fh-priority'];
+  let done=0;
+  keys.forEach(k=>{
+    const el=document.querySelector(`[data-key="${k}"]`);
+    if(el&&el.value&&el.value.trim()) done++;
+  });
+  const pct=Math.round(done/4*100);
+  document.getElementById('op-fill').style.width=pct+'%';
+  document.getElementById('op-count').textContent=done+' of 4 resources';
+  document.getElementById('hdr-pct').textContent=pct+'%';
+}
+
+let st;
+function save(){
+  clearTimeout(st);
+  st=setTimeout(()=>{
+    const s={};
+    document.querySelectorAll('[data-key]').forEach(el=>{
+      if(el.type==='radio') { if(el.checked) s[el.dataset.key]=el.value; }
+      else s[el.dataset.key]=el.value;
+    });
+    localStorage.setItem('ajr-s02',JSON.stringify(s));
+    const t=document.getElementById('toast');
+    t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800);
+    updateProgress();
+  },500);
+}
+
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem('ajr-s02')||'{}');
+    Object.entries(s).forEach(([k,v])=>{
+      document.querySelectorAll(`[data-key="${k}"]`).forEach(el=>{
+        if(el.type==='radio'){ if(el.value===v) el.checked=true; }
+        else el.value=v;
+      });
+    });
+    calcBudget(); calcRevMix(); updateProgress();
+  }catch(e){}
+}
+
+document.querySelectorAll('input:not([type=radio]),textarea,select').forEach(el=>el.addEventListener('input',save));
+document.querySelectorAll('input[type=radio]').forEach(el=>el.addEventListener('change',save));
+load();
+</script>
+</body>
+</html>
